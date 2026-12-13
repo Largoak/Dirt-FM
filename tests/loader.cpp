@@ -31,8 +31,8 @@ int wmain(int argc,wchar_t** argv){
     kit::LoadMods(game,files,logger);
     cfg::Init(game.c_str(),logger);
     if(!tick || !fs::exists(game/"mod_configs/cab_radio.ini"))return 4;
-    for(auto [name,vk]:std::map<std::string,int>{{"toggle_radio",'5'},{"previous_station",'4'},
-      {"next_station",'6'},{"volume_down",VK_OEM_4},{"volume_up",VK_OEM_6}}){
+    for(auto [name,vk]:std::map<std::string,int>{{"toggle_radio",'8'},{"previous_station",'7'},
+      {"next_station",'9'},{"volume_down",VK_OEM_4},{"volume_up",VK_OEM_6}}){
         auto key=cfg::Key("cab_radio",name.c_str());
         if(key.n!=1||key.k[0].vk!=vk||key.k[0].mods)return 5;
     }

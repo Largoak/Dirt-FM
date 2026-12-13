@@ -181,7 +181,7 @@ static void attach(HINSTANCE h){
     worker=CreateThread(nullptr,0,runThread,h,0,nullptr);
     if(!worker){ml->Log(id,"Dirt FM worker unavailable.");return;}
     ready=true;
-    ml->Log(id,"Dirt FM 1.0.0 ready (SDK 5). In vehicle, 5 toggles by default.");
+    ml->Log(id,"Dirt FM 1.0.1 ready (SDK 5). Default keys: 7 previous, 8 on/off, 9 next.");
 }
 }
 extern "C" __declspec(dllexport) void MLUnload(void){

@@ -10,9 +10,9 @@
 #include <chrono>
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"FAIL line %d: %s [%s / %s]\n",__LINE__,#x,state.c_str(),hint.c_str());return 1;}}while(false)
 static std::map<std::string,std::string> settings{
- {"toggle_radio","5"},{"previous_station","4"},{"next_station","6"},{"volume_down","["},{"volume_up","]"},
+ {"toggle_radio","8"},{"previous_station","7"},{"next_station","9"},{"volume_down","["},{"volume_up","]"},
  {"default_volume","0"},{"play_outside_cab","false"},{"hud_seconds","1"},{"start_enabled","true"},{"start_station","6"}};
-static std::string press,state,hint,machine,hotkey;
+static std::string press,state,hint,machine,hotkey,tuneKeys,volumeKeys;
 static bool subscribe=true,fault=false,sawBackup=false,gotLive=false;
 static int cards=0;
 static void(*tick)(uintptr_t);
@@ -62,7 +62,7 @@ int wmain(int argc,wchar_t** argv){
     api.MachineName=[](uintptr_t,char* out,int n){return snprintf(out,n,"%s",machine.c_str());};
     api.Card=[](const MLCard* c){
         if(c->keys!=3||strcmp(c->title,"Dirt FM"))abort();
-        state=c->state;hotkey=c->key[0];
+        state=c->state;hotkey=c->key[0];tuneKeys=c->key[1];volumeKeys=c->key[2];
         if(hint!=c->hint)printf("HUD %s / %s\n",c->state,c->hint);
         hint=c->hint;
         if(hint.starts_with("track"))titles.insert(hint);
@@ -86,6 +86,7 @@ int wmain(int argc,wchar_t** argv){
     puts("PASS simulated menu truck rejected without matching gameplay frames");
     machine="walker_0";pump(120);CHECK(!cards);
     machine="excavator";CHECK(await("track",4500)); CHECK(state.starts_with("Custom Music"));
+    CHECK(hotkey=="8" && tuneKeys=="7 / 9" && volumeKeys=="[ / ]");
     int n=cards;
     machine="walker";pump(1250);CHECK(cards==n);
     machine="super_duty";frame();CHECK(cards>n&&hint.starts_with("track"));
@@ -95,9 +96,9 @@ int wmain(int argc,wchar_t** argv){
     key("previous_station");CHECK(state.starts_with("Custom Music"));
     key("volume_up");CHECK(state.ends_with("5%"));
     key("volume_down");CHECK(state.ends_with("0%"));
-    settings["toggle_radio"]="F7";settings["play_outside_cab"]="true";pump(1150);
+    settings["toggle_radio"]="F7";settings["previous_station"]="F6";settings["next_station"]="F8";settings["play_outside_cab"]="true";pump(1150);
     n=cards;pump(120);CHECK(cards==n);
-    machine="walker_6";key("toggle_radio");CHECK(hotkey=="F7");CHECK(await("track",1500));
+    machine="walker_6";key("toggle_radio");CHECK(hotkey=="F7" && tuneKeys=="F6 / F8");CHECK(await("track",1500));
     fault=true;frame();fault=false;machine.clear();frame();frame(0);
     machine="custom_dump_13";frame();CHECK(state.starts_with("Custom Music"));
     key("next_station");CHECK(state.starts_with("Country"));

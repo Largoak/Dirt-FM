@@ -16,11 +16,18 @@ Climb into a truck or machine and the radio fades in. Step out and it goes quiet
 
 | Key | In the cab |
 | --- | --- |
-| **5** | Turn the radio off or back on |
-| **4** / **6** | Previous / next station, wrapping around |
-| **[** / **]** | Lower / raise the volume by 5 percentage points |
+| `7` | Previous station |
+| `8` | Turn the radio off or back on |
+| `9` | Next station |
+| `[` / `]` | Lower / raise the volume by 5 percentage points |
 
-**If 4 changes your machine's speed range**, set `previous_station = 9` in `mod_configs\cab_radio.ini`. All five keys are editable. The card updates to show the new bindings.
+**Upgrading from 1.0.0?** The loader keeps your existing keys. To leave `4` free for vehicle speed, update these three lines in `mod_configs\cab_radio.ini` and save. The in-game card follows your bindings.
+
+```ini
+previous_station = 7
+toggle_radio = 8
+next_station = 9
+```
 
 ## What's playing
 
@@ -33,16 +40,16 @@ Climb into a truck or machine and the radio fades in. Step out and it goes quiet
 | 5 | Reggae | Reggae Roots |
 | 6 | Custom Music | Shuffled local files |
 
-Each live station has a backup stream. Press **4** once from Country to reach Custom Music. Drop **MP3, WAV, Ogg Vorbis or FLAC** files directly into `Dirt Town\mod_configs\cab_radio\custom_music\`, then switch away and back. A paused local song picks up where you left it. Live stations rejoin the current broadcast.
+Each live station has a backup stream. Press **7** once from Country to reach Custom Music. Drop **MP3, WAV, Ogg Vorbis or FLAC** files directly into `Dirt Town\mod_configs\cab_radio\custom_music\`, then switch away and back. A paused local song picks up where you left it. Live stations rejoin the current broadcast.
 
 ## Set your defaults
 
 The loader creates `Dirt Town\mod_configs\cab_radio.ini` on launch. Change the values there to start on a different station, wait for a keypress before playing, or keep listening on foot.
 
 ```ini
-toggle_radio = 5
-previous_station = 4
-next_station = 6
+previous_station = 7
+toggle_radio = 8
+next_station = 9
 volume_down = [
 volume_up = ]
 default_volume = 35

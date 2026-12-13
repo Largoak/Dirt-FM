@@ -9,7 +9,7 @@ spec = tomllib.loads((src/"mod.toml").read_text("utf-8"))
 assert spec["loader"]=="4.0" and spec["events"]==["tick","frame"] and spec["enabled"]
 assert set(spec)=={"name","author","version","description","enabled","events","loader","needs","setting"}
 assert spec["needs"]==["cab_radio.dll","stations.toml"]
-expected={"toggle_radio":"5","previous_station":"4","next_station":"6",
+expected={"toggle_radio":"8","previous_station":"7","next_station":"9",
           "volume_down":"[","volume_up":"]","default_volume":"35","play_outside_cab":"false",
           "hud_seconds":"4","start_enabled":"true","start_station":"1"}
 assert len(spec["setting"])==len(expected)
@@ -23,7 +23,7 @@ dll=build/"cab_radio.dll"
 data=dll.read_bytes()
 pe=int.from_bytes(data[60:64],"little")
 assert data[:2]==b"MZ" and data[pe:pe+6]==b"PE\0\0\x64\x86"
-assert all(v in data for v in [b"MLUnload",b"ModLoaderApi",b"Dirt FM 1.0.0 ready",b"stations.toml"])
+assert all(v in data for v in [b"MLUnload",b"ModLoaderApi",f"Dirt FM {spec['version']} ready".encode(),b"stations.toml"])
 assert not any(u.encode() in data for u in urls)
 # Optimizers inline the literal protocol comparison into an instruction.
 # Check for actual authorities, including UTF-16LE, and audit all plugin sources.

@@ -1,7 +1,7 @@
 name = "Dirt FM"
-version = "1.0.0"
+version = "1.0.1"
 author = "Largo"
-description = "Five live stations and shuffled local music. Press 5 for radio, 4 and 6 to tune."
+description = "Five live stations and shuffled local music. Press 7 for previous, 8 for on/off and 9 for next."
 loader = "4.0"
 enabled = true
 needs = ["cab_radio.dll", "stations.toml"]
@@ -9,17 +9,17 @@ events = ["tick", "frame"]
 
 [[setting]]
 name = "toggle_radio"
-default = "5"
+default = "8"
 help = "Turn the radio on or off."
 
 [[setting]]
 name = "previous_station"
-default = "4"
+default = "7"
 help = "Previous station."
 
 [[setting]]
 name = "next_station"
-default = "6"
+default = "9"
 help = "Next station."
 
 [[setting]]
