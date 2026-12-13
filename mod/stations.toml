@@ -1,0 +1,30 @@
+# Dirt FM. Direct HTTPS MP3 streams only. No redirects or playlist URLs.
+# Keep five live rows followed by one local row. Backup services can differ.
+[[station]]
+name = "Country"
+url = "https://listen.181fm.com/181-kickincountry_128k.mp3"
+fallback = "https://ice2.somafm.com/bootliquor-128-mp3"
+
+[[station]]
+name = "Classic Rock"
+url = "https://listen.181fm.com/181-eagle_128k.mp3"
+fallback = "https://ice4.somafm.com/seventies-128-mp3"
+
+[[station]]
+name = "Pop"
+url = "https://listen.181fm.com/181-power_128k.mp3"
+fallback = "https://ice1.somafm.com/poptron-128-mp3"
+
+[[station]]
+name = "Rap / Hip-Hop"
+url = "https://listen.181fm.com/181-beat_128k.mp3"
+fallback = "https://icecast.radiofrance.fr/mouv-midfi.mp3"
+
+[[station]]
+name = "Reggae"
+url = "https://listen.181fm.com/181-reggae_128k.mp3"
+fallback = "https://icecast.radiofrance.fr/fipreggae-midfi.mp3"
+
+[[station]]
+name = "Custom Music"
+local = true
